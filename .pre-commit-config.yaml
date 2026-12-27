@@ -60,6 +60,7 @@ repos:
           UV_MANAGED_PYTHON: "0"
           UV_NO_MANAGED_PYTHON: "0"
           UV_PYTHON_PREFERENCE: only-managed
+          UV_PYTHON: ""
           VIRTUAL_ENV: ""
           CONDA_PREFIX: ""
         language: system

@@ -30,7 +30,7 @@ Rules for agents and contributors are in [AGENTS.md](AGENTS.md).
 
 ## Checks
 
-Run as an unprivileged user from the repository root:
+Install `uv` and `prek`, then run the checks as an unprivileged user from the repository root.
 
 ```sh
 prek run --all-files --hook-stage manual
@@ -39,7 +39,7 @@ prek run --all-files --hook-stage manual
 CI runs the same command, which includes the offline gateway test suites. The suites simulate the system and must not run as root. To run one suite:
 
 ```sh
-python3 -B -m unittest discover -s systems/gateway/native-uplink/tests
+uv run --no-project --managed-python python -B -m unittest discover -s systems/gateway/native-uplink/tests
 ```
 
 `prek install` installs the `pre-commit` and `commit-msg` hooks.

@@ -54,36 +54,31 @@ repos:
     hooks:
       - id: vpn-policy-tests
         name: VPN policy tests
-        entry: python3 -B -m unittest discover -s systems/gateway/vpn-policy/tests
-        language: python
-        language_version: "3.14"
+        entry: uv run --no-project --managed-python python -B -m unittest discover -s systems/gateway/vpn-policy/tests
+        language: system
         pass_filenames: false
         always_run: true
       - id: dns-check-tests
         name: DNS check tests
-        entry: python3 -B -m unittest discover -s systems/gateway/dns/tests
-        language: python
-        language_version: "3.14"
+        entry: uv run --no-project --managed-python python -B -m unittest discover -s systems/gateway/dns/tests
+        language: system
         pass_filenames: false
         always_run: true
       - id: native-lease-tests
         name: Native lease validation tests
-        entry: python3 -B -m unittest discover -s systems/gateway/native-uplink/tests
-        language: python
-        language_version: "3.14"
+        entry: uv run --no-project --managed-python python -B -m unittest discover -s systems/gateway/native-uplink/tests
+        language: system
         pass_filenames: false
         always_run: true
       - id: native-trial-tests
         name: Native uplink trial recovery tests
-        entry: python3 -B -m unittest discover -s systems/gateway/native-uplink/trial/tests
-        language: python
-        language_version: "3.14"
+        entry: uv run --no-project --managed-python python -B -m unittest discover -s systems/gateway/native-uplink/trial/tests
+        language: system
         pass_filenames: false
         always_run: true
       - id: native-boot-tests
         name: Native uplink boot recovery tests
-        entry: python3 -B -m unittest discover -s systems/gateway/native-uplink/boot/tests
-        language: python
-        language_version: "3.14"
+        entry: uv run --no-project --managed-python python -B -m unittest discover -s systems/gateway/native-uplink/boot/tests
+        language: system
         pass_filenames: false
         always_run: true

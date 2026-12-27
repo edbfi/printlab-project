@@ -39,7 +39,7 @@ prek run --all-files --hook-stage manual
 CI runs the same command, which includes the offline gateway test suites. The suites simulate the system and must not run as root. To run one suite:
 
 ```sh
-uv run --isolated --managed-python --no-project python -B -m unittest discover -s systems/gateway/native-uplink/tests
+prek run native-lease-tests --all-files --hook-stage manual
 ```
 
 `prek install` installs the `pre-commit` and `commit-msg` hooks.

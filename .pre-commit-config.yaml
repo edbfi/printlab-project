@@ -54,31 +54,42 @@ repos:
     hooks:
       - id: vpn-policy-tests
         name: VPN policy tests
-        entry: uv run --isolated --managed-python --no-project python -B -m unittest discover -s systems/gateway/vpn-policy/tests
+        entry: uv run --isolated --no-project python -B -m unittest discover -s systems/gateway/vpn-policy/tests
+        # uv rejects a Python preference combined with either managed-Python flag, even when inherited.
+        env: &managed-python
+          UV_MANAGED_PYTHON: "0"
+          UV_NO_MANAGED_PYTHON: "0"
+          UV_PYTHON_PREFERENCE: only-managed
+          VIRTUAL_ENV: ""
+          CONDA_PREFIX: ""
         language: system
         pass_filenames: false
         always_run: true
       - id: dns-check-tests
         name: DNS check tests
-        entry: uv run --isolated --managed-python --no-project python -B -m unittest discover -s systems/gateway/dns/tests
+        entry: uv run --isolated --no-project python -B -m unittest discover -s systems/gateway/dns/tests
+        env: *managed-python
         language: system
         pass_filenames: false
         always_run: true
       - id: native-lease-tests
         name: Native lease validation tests
-        entry: uv run --isolated --managed-python --no-project python -B -m unittest discover -s systems/gateway/native-uplink/tests
+        entry: uv run --isolated --no-project python -B -m unittest discover -s systems/gateway/native-uplink/tests
+        env: *managed-python
         language: system
         pass_filenames: false
         always_run: true
       - id: native-trial-tests
         name: Native uplink trial recovery tests
-        entry: uv run --isolated --managed-python --no-project python -B -m unittest discover -s systems/gateway/native-uplink/trial/tests
+        entry: uv run --isolated --no-project python -B -m unittest discover -s systems/gateway/native-uplink/trial/tests
+        env: *managed-python
         language: system
         pass_filenames: false
         always_run: true
       - id: native-boot-tests
         name: Native uplink boot recovery tests
-        entry: uv run --isolated --managed-python --no-project python -B -m unittest discover -s systems/gateway/native-uplink/boot/tests
+        entry: uv run --isolated --no-project python -B -m unittest discover -s systems/gateway/native-uplink/boot/tests
+        env: *managed-python
         language: system
         pass_filenames: false
         always_run: true
